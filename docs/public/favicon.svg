@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <mask id="cut">
+      <rect width="128" height="128" fill="white"/>
+      <polygon points="88,41 127,63 127,107 88,128 49,107 49,63" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <g transform="translate(2,2) scale(0.76)">
+  <path d="M49.6 8 C30 8 31.2 16.5 31.2 16.5 L31.2 25.5 L50 25.5 L50 28.5 L23.5 28.5 C23.5 28.5 11 27.1 11 47.2 C11 67.3 21.9 66.6 21.9 66.6 L28.4 66.6 L28.4 57.3 C28.4 57.3 28 46.4 39.1 46.4 L57.5 46.4 C57.5 46.4 67.8 46.6 67.8 36.4 L67.8 19.6 C67.8 19.6 69.4 8 49.6 8 Z" fill="#3776AB"/>
+  <circle cx="40.5" cy="17.2" r="3.4" fill="#FFFFFF"/>
+  <path d="M50.4 92 C70 92 68.8 83.5 68.8 83.5 L68.8 74.5 L50 74.5 L50 71.5 L76.5 71.5 C76.5 71.5 89 72.9 89 52.8 C89 32.7 78.1 33.4 78.1 33.4 L71.6 33.4 L71.6 42.7 C71.6 42.7 72 53.6 60.9 53.6 L42.5 53.6 C42.5 53.6 32.2 53.4 32.2 63.6 L32.2 80.4 C32.2 80.4 30.6 92 50.4 92 Z" fill="#FFD43B"/>
+  <circle cx="59.5" cy="82.8" r="3.4" fill="#FFFFFF"/>
+</g>
+  </g>
+  <g transform="translate(49,45) scale(0.79)">
+  <defs>
+    <clipPath id="cs-hex">
+      <path d="M46 4.5 Q50 2 54 4.5 L89 24.7 Q93 27 93 31.6 L93 68.4 Q93 73 89 75.3 L54 95.5 Q50 98 46 95.5 L11 75.3 Q7 73 7 68.4 L7 31.6 Q7 27 11 24.7 Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cs-hex)">
+    <!-- Light purple top-left -->
+    <rect width="100" height="100" fill="#9B6ED8"/>
+    <!-- Darkest purple bottom -->
+    <polygon points="0,78 50,50 100,78 100,100 0,100" fill="#2A006B"/>
+    <!-- Mid-deep purple right wedge -->
+    <polygon points="50,50 100,22 100,78" fill="#3B0091"/>
+    <!-- White C ring (cut out on right wedge) -->
+    <path d="M67 36 A22 22 0 1 0 67 64 L79 71 A35 35 0 1 1 79 29 Z" fill="#FFFFFF"/>
+    <!-- Crisp white # inside right wedge -->
+    <g fill="#FFFFFF">
+      <rect x="68" y="42.5" width="3.6" height="15"/>
+      <rect x="76" y="42.5" width="3.6" height="15"/>
+      <rect x="64" y="45.8" width="19.5" height="3.2"/>
+      <rect x="64" y="51.2" width="19.5" height="3.2"/>
+    </g>
+  </g>
+</g>
+</svg>
