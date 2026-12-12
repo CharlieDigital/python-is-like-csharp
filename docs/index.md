@@ -6,8 +6,8 @@ hero:
   name: "Python is Like C#"
   text: "A Backend Guide"
   image:
-    src: /csharp-logo.png
-    alt: C# logo
+    src: /favicon.svg
+    alt: Python and C# logos
   tagline: If you already know modern, typed Python, then learning C# is easy!  This guide walks you through the similarities (and differences) between Python and C#.
   actions:
     - theme: brand
