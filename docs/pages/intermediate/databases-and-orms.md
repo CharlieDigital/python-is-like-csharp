@@ -219,13 +219,15 @@ A session tracks an added entity. `commit()` flushes pending changes and commits
 <CodeSplitter>
   <template #left>
 
-```python
+```python{9-11}
 with Session(engine) as session:
     runner = Runner(
         name="Ada Lovelace",
         email="ada@example.com",
         country="GB",
     )
+
+    # 👇 Stage, commit, then reload DB ID
     session.add(runner)
     session.commit()
     session.refresh(runner)
@@ -235,12 +237,14 @@ with Session(engine) as session:
   </template>
   <template #right>
 
-```csharp
+```csharp{8-9}
 var runner = new Runner {
   Name = "Ada Lovelace",
   Email = "ada@example.com",
   Country = "GB"
 };
+
+// 👇 Track entity, flush, and populate Id
 db.Runners.Add(runner);
 await db.SaveChangesAsync();
 Console.WriteLine(runner.Id);
@@ -322,16 +326,21 @@ Add filters only when the caller supplies them. This example adds an illustrativ
 <CodeSplitter>
   <template #left>
 
-```python
+```python{2,5-7,10-12}
+# 👇 Build a SQLAlchemy Select expression
 stmt = select(Runner)
+
 if country is not None:
     stmt = stmt.where(
         Runner.country == country
     )
+
 if min_yoe is not None:
     stmt = stmt.where(
         Runner.years_of_experience >= min_yoe
     )
+
+# 👇 Stable secondary sort + pagination
 stmt = stmt.order_by(Runner.name, Runner.id)
 stmt = stmt.limit(limit).offset(offset)
 runners = session.scalars(stmt).all()
@@ -340,16 +349,21 @@ runners = session.scalars(stmt).all()
   </template>
   <template #right>
 
-```csharp
+```csharp{2,5-6,10-11}
+// 👇 Expression tree builds SQL lazily
 IQueryable<Runner> query = db.Runners;
+
 if (country is not null) {
   query = query.Where(
     r => r.Country == country);
 }
+
 if (minYoe is not null) {
   query = query.Where(
     r => r.YearsOfExperience >= minYoe);
 }
+
+// 👇 Executes only on ToListAsync()
 query = query.OrderBy(r => r.Name)
   .ThenBy(r => r.Id)
   .Skip(offset).Take(limit);
@@ -368,7 +382,7 @@ Select the runner name, race name, and position across all three tables. The exa
 <CodeSplitter>
   <template #left>
 
-```python
+```python{11-19,25-29}
 from dataclasses import dataclass
 
 @dataclass
@@ -377,6 +391,7 @@ class RunnerRaceResult:
     race_name: str
     position: int
 
+# 👇 Explicit joins across all 3 tables
 stmt = (
     select(
         Runner.name, Race.name,
@@ -390,6 +405,8 @@ stmt = (
     .where(Runner.email == email)
     .order_by(RaceResult.position)
 )
+
+# 👇 Unpack row tuples into the typed DTO
 results = [
     RunnerRaceResult(name, race, position)
     for name, race, position
@@ -400,13 +417,14 @@ results = [
   </template>
   <template #right>
 
-```csharp
+```csharp{11-15}
 public record RunnerRaceResult(
   string RunnerName,
   string RaceName,
   int Position
 );
 
+// 👇 Navigation joins + direct record DTO
 var results = await db.Set<RaceResult>()
   .Where(rr => rr.Runner.Email == email)
   .OrderBy(rr => rr.Position)
@@ -503,9 +521,10 @@ Sometimes a provider feature, report, or carefully tuned query is easier to expr
 <CodeSplitter>
   <template #left>
 
-```python
+```python{5-7}
 from sqlalchemy import text
 
+# 👇 Named parameter binding (safe SQL)
 rows = session.execute(
     text("SELECT name FROM runner "
          "WHERE email = :email"),
@@ -516,11 +535,13 @@ rows = session.execute(
   </template>
   <template #right>
 
-```csharp
+```csharp{2-5,8}
+// 👇 Interpolated values become parameters
 FormattableString sql = $"""
   SELECT * FROM runner
   WHERE email = {email}
   """;
+
 var runners = await db.Runners
   .FromSql(sql).ToListAsync();
 ```
