@@ -1,6 +1,6 @@
 # Unions and Closed Hierarchies
 
-Python union types (`Car | Scooter | Train`) have been around since 3.10, and Python classes are real objects at runtime, so you can already write `isinstance(x, Car | Scooter)`.  What Python *doesn't* give you is enforcement: the "did I handle every case?" check lives entirely in the type checker (`ty`), and at the API boundary you reach for Pydantic to confirm that incoming JSON really is one of the shapes you claimed.
+Python union types (`Car | Scooter | Train`) have been around since 3.10, and Python classes are real objects at runtime, so you can already write `isinstance(x, Car | Scooter)`.  What Python *doesn't* give you is enforcement: the "are all cases handled?" check lives entirely in the type checker (`ty`), and at the API boundary you reach for Pydantic to confirm that incoming JSON really is one of the shapes you claimed.
 
 C# 15 (shipped with .NET 11) closes the remaining gap with two features: [**unions**](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union) (`union`) and [**closed hierarchies**](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/closed) (`closed`).  Both keep their type information at runtime and both give you *compiler*-checked exhaustive `switch` expressions.  Check out [what's new in C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15) for the full release notes.
 
@@ -274,7 +274,7 @@ adapter.validate_json('{"kind": "plane", "seats": 2}')
 This is a nice example of the tag earning its keep: at a JSON boundary the *wire format* needs a discriminator, and Pydantic uses it to pick the right case directly (faster than trying each in turn) and to give you precise error messages.  Inside your program, drop back to classes and `match`.
 
 ::: tip JSON round-tripping in C#
-`System.Text.Json` in .NET 11 understands unions and writes the active case directly.  We'll look at that in [JSON Serialization](../advanced/json-serialization.md).
+`System.Text.Json` in .NET 11 understands unions and writes the active case directly.  See [JSON Serialization](../advanced/json-serialization.md).
 :::
 
 ### Generic Unions
@@ -400,7 +400,7 @@ Two details worth knowing before you put unions on a hot path in C#:
 - The compiler turns `public union TransitOption(...)` into a struct marked with `[Union]` that implements `System.Runtime.CompilerServices.IUnion`.  It stores the active case in a single `object? Value`, which means **value-type cases get boxed**.
 - If boxing shows up in a profile, you can write your own `[Union]` struct that exposes single-argument case constructors plus `Value`, `HasValue`, and typed `TryGetValue` members.  The compiler treats it like any other union.
 
-Most of the time the generated version is fine.  I'd only hand-roll one after measuring.
+Most of the time the generated version is fine.  Only hand-roll one after measuring.
 
 Python has no such split: every instance is already a heap object, `A | B` in an annotation costs nothing at runtime, and `@dataclass(slots=True)` trims per-instance memory if you're allocating millions of cases.
 
@@ -538,7 +538,7 @@ new Vehicle(5);
   </template>
 </CodeSplitter>
 
-The rules I keep in my head for C# `closed`:
+Some rules for C# `closed`:
 
 - A `closed` base is **implicitly abstract**; you can't `new` it.  In Python you get the same effect by giving the base a single `@abstractmethod`, which is why `wheels()` shows up on the left.
 - Direct subclasses must live in the **same assembly** (project) as the base.  Code in other projects can use the hierarchy but can't add to it.

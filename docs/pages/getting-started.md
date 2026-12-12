@@ -41,10 +41,10 @@ python --version  # 3.15.x
 dotnet --version  # 11.0.x
 ```
 
-::: info Do I need Windows to write C#?
+::: info Does C# require Windows?
 Definitely not!  That's a myth and one of the purposes of this guide is to help shed these myths!
 
-I work on C# on macOS full time.  The experience in VS Code isn't any different from Python: just as you would add the Python extension, install the C# extension as well.
+C# development works on macOS.  The experience in VS Code isn't any different from Python: just as you would add the Python extension, install the C# extension as well.
 :::
 
 ## Python Quick Commands
@@ -104,7 +104,7 @@ There are a few primary IDEs for each language:
 Of course, [you can also use `vim`](https://github.com/OmniSharp/omnisharp-vim)!
 
 ::: tip
-VS Code with the C# or DevKit extension is perfectly fine even for large .NET codebases.  I strongly recommend starting there since you are probably already using it for your Python work!
+VS Code with the C# or DevKit extension is perfectly fine even for large .NET codebases.  Start there since you are probably already using it for your Python work!
 
 Where JetBrains Rider shines is when you need to do complex refactorings.
 :::

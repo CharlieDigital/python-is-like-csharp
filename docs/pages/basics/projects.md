@@ -2,7 +2,7 @@
 
 A Python project describes its dependencies and build metadata in `pyproject.toml`. A .NET project uses a `.csproj` file. Both can produce reusable libraries, and both can depend on packages from a registry or other projects in the same repository.
 
-For Python, we'll use `uv` to manage the environment and lockfile. For C#, the .NET SDK works with [NuGet](https://www.nuget.org/) and project references. Let's set up a small API and a shared library.
+For Python, use `uv` to manage the environment and lockfile. For C#, the .NET SDK works with [NuGet](https://www.nuget.org/) and project references. Set up a small API and a shared library.
 
 ## Project Files
 

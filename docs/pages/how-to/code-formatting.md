@@ -1,6 +1,6 @@
 # How Do I Set up Formatters & Type Checkers?
 
-I run a formatter and type checker before reviewing code, especially code written by an AI agent. These checks catch inconsistent formatting and type errors early; they do not replace tests or review.
+Run a formatter and type checker before reviewing code, especially code written by an AI agent. These checks catch inconsistent formatting and type errors early; they do not replace tests or review.
 
 ## Python
 

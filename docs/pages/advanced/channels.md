@@ -5,7 +5,7 @@
 Python doesn't have a type called `Channel`, but it has two very close relatives:
 
 - **[`asyncio.Queue`](https://docs.python.org/3/library/asyncio-queue.html)** is the built-in.  It's a bounded or unbounded async queue with `await put()` and `await get()`.  Python 3.13 added `Queue.shutdown()`, which is the missing piece that makes it behave like `Channel<T>` (more on that in a moment).
-- **[`anyio.create_memory_object_stream`](https://anyio.readthedocs.io/en/stable/streams.html#memory-object-streams)** is the one I reach for in typed, structured-concurrency code.  It hands you a *pair* of typed objects, a send stream and a receive stream, which is a much closer fit to `ChannelWriter<T>` and `ChannelReader<T>`.  It works on `asyncio` and `trio`, and `anyio` is already a dependency of FastAPI, Starlette, and httpx.
+- **[`anyio.create_memory_object_stream`](https://anyio.readthedocs.io/en/stable/streams.html#memory-object-streams)** is a good choice in typed, structured-concurrency code.  It hands you a *pair* of typed objects, a send stream and a receive stream, which is a much closer fit to `ChannelWriter<T>` and `ChannelReader<T>`.  It works on `asyncio` and `trio`, and `anyio` is already a dependency of FastAPI, Starlette, and httpx.
 
 ::: info Other Python options
 For threads (not coroutines), the standard library's `queue.Queue` is the classic choice.  Libraries like `aiostream` and `asyncstdlib` add operators on top of async iterators, and if you're in a reactive-style codebase, `reactivex` fills the RxJS/Rx.NET niche.  For a simple in-process pipeline, `asyncio.Queue` or an `anyio` stream is the cleanest, near-zero-dependency parallel to `Channel<T>`.
@@ -88,7 +88,7 @@ await Task.WhenAll(
 The Python side works in the same spirit: the producer `await`s `put()` (and sits there when the queue is full), the consumer `await`s `get()`, and `TaskGroup` runs them side by side and cancels the other if one of them raises.
 
 ::: tip Python 3.13's `Queue.shutdown()`
-Before 3.13, an `asyncio.Queue` had no way to say "I'm done", so everyone invented a sentinel (`await queue.put(None)`) and a type of `Queue[str | None]` that infects every consumer.  `shutdown()` is the real thing: items already in the queue still drain, and then `get()` raises `QueueShutDown`.  That's the same contract as `Writer.Complete()`.
+Before 3.13, an `asyncio.Queue` had no way to say "the queue is complete", so everyone invented a sentinel (`await queue.put(None)`) and a type of `Queue[str | None]` that infects every consumer.  `shutdown()` is the real thing: items already in the queue still drain, and then `get()` raises `QueueShutDown`.  That's the same contract as `Writer.Complete()`.
 :::
 
 ## Typed Send and Receive Streams
@@ -188,7 +188,7 @@ For I/O-bound pipelines (calling APIs, LLMs, databases) the single-threaded mode
 
 ## Pairing Channels with Unions
 
-One of my favorite backend patterns is pairing channels with [unions](../basics/unions-and-closed-hierarchies.md).
+A useful backend pattern is pairing channels with [unions](../basics/unions-and-closed-hierarchies.md).
 
 Say you're processing incoming call logs and need to run three independent, slow tasks for each call (for example, three parallel LLM or API calls): score **urgency**, pick a **routing** team, and extract **keywords**.  Running those serially wastes time; running them in parallel and mutating shared state invites race conditions.
 

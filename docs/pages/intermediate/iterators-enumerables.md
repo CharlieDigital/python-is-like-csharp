@@ -170,7 +170,7 @@ You *can* write the iterator by hand: an iterable class whose `__iter__` returns
 Generators, `yield`, and `send()` get their own page: [Generators and Yield](../advanced/generators-yield.md).
 :::
 
-## Which Parameter Type Should I Accept?
+## Which Parameter Type Should You Accept?
 
 C# developers learn early to accept `IEnumerable<T>` when you only loop, and return a concrete `List<T>` or `IReadOnlyList<T>` when callers need more.  The same rule applies in typed Python.  The names are in `collections.abc`:
 

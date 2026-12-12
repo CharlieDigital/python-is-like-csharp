@@ -135,7 +135,7 @@ Console.WriteLine(retries ?? 3);
 
 ## Pattern Matching with `None`
 
-In C#, we can use *[pattern matching](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns)* with `null` values.  Python 3.10+ has structural pattern matching with `match`, which reads similar even though it is more limited (see [Conditionals](./conditionals.md#pattern-matching)).
+In C#, you can use *[pattern matching](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns)* with `null` values.  Python 3.10+ has structural pattern matching with `match`, which reads similar even though it is more limited (see [Conditionals](./conditionals.md#pattern-matching)).
 
 <CodeSplitter>
   <template #left>

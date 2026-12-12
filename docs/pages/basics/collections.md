@@ -94,7 +94,7 @@ var ram = friends[1]; // "Ram"
 
 In C#, a `List<T>` is a collection that can grow as new elements are added.
 
-C# 15 [collection expression arguments](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15#collection-expression-arguments) let us pass constructor arguments before the elements:
+C# 15 [collection expression arguments](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15#collection-expression-arguments) accept constructor arguments before the elements:
 
 ```csharp
 List<int> numbers = [with(capacity: 8), 10, 20];
@@ -331,7 +331,7 @@ foreach (var id in uniqueIds) {
 A `set` iterates in hash order, so do not count on the order.  If you want to de-duplicate *and* keep the order, use `list(dict.fromkeys([5, 1, 5]))`, which gives `[5, 1]`.
 :::
 
-We can also use a case-insensitive comparison for uniqueness:
+You can also use a case-insensitive comparison for uniqueness:
 
 <CodeSplitter>
   <template #left>

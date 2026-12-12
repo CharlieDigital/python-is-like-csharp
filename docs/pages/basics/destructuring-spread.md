@@ -1,8 +1,8 @@
 # Unpacking and Spread
 
-Python and C# both let us take a collection apart and build a new one from existing values. C# also supports [deconstruction](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/deconstruct) for tuples and types that provide a `Deconstruct` method.
+Python and C# both let you take a collection apart and build a new one from existing values. C# also supports [deconstruction](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/deconstruct) for tuples and types that provide a `Deconstruct` method.
 
-Python's assignment unpacking works on *iterables*, not arbitrary object properties. Let's look at the distinction before we start copying objects around.
+Python's assignment unpacking works on *iterables*, not arbitrary object properties. Compare the two before copying objects.
 
 ## Unpacking Assignment
 
@@ -65,7 +65,7 @@ Console.WriteLine(first); // Ada
   </template>
 </CodeSplitter>
 
-C#'s `_` is a [discard](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/discards). Python's `_` is an ordinary variable used by convention for a value we do not need. Unlike a discard, it receives the value.
+C#'s `_` is a [discard](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/discards). Python's `_` is an ordinary variable used by convention for an unneeded value. Unlike a discard, it receives the value.
 
 A starred Python target collects the remaining values into a list. It can appear in the middle too: `head, *middle, tail = items`. There can be only one starred target in an assignment.
 
@@ -110,7 +110,7 @@ match ada:
         print(surname)  # Lovelace
 ```
 
-Adding `__iter__` makes an object unpackable, but it also promises that the object behaves as an iterable. I would not add it just to save a couple of attribute lookups.
+Adding `__iter__` makes an object unpackable, but it also promises that the object behaves as an iterable. Avoid adding it just to save a couple of attribute lookups.
 
 ### Adding Deconstruction to C# Classes
 
@@ -204,7 +204,7 @@ var who = new {
 `{**ada, **charles}` also merges dictionaries. `ada |= other` updates the original dictionary instead. Neither form turns arbitrary object attributes into dictionary keys.
 
 ::: info Why be careful with merges?
-A later dictionary can silently replace a value from an earlier one. When several inputs contribute the same keys, I find an explicit field assignment easier to review. Both merge forms are shallow, so nested mutable values remain shared.
+A later dictionary can silently replace a value from an earlier one. When several inputs contribute the same keys, an explicit field assignment is easier to review. Both merge forms are shallow, so nested mutable values remain shared.
 :::
 
 ### Copy With Changes

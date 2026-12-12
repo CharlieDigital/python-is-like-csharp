@@ -8,7 +8,7 @@ A C# attribute records metadata on a declaration. The attribute itself does not 
 
 ## Wrapping a Function
 
-Let's trace a function call. The Python example is also in the [runnable script](https://github.com/CharlieDigital/python-is-like-csharp/blob/main/src/python/scripts/intermediate/decorators_vs_attributes/demo.py).
+Trace a function call. The Python example is also in the [runnable script](https://github.com/CharlieDigital/python-is-like-csharp/blob/main/src/python/scripts/intermediate/decorators_vs_attributes/demo.py).
 
 <CodeSplitter>
   <template #left>
@@ -56,7 +56,7 @@ Console.WriteLine(greetings.Greet("Ada"));
   </template>
 </CodeSplitter>
 
-Calling Python's `greet("Ada")` prints the trace and returns the greeting. The C# call only returns the greeting: adding `[Traced]` alone does not print anything. We need an explicit interceptor, proxy, generator, or other code that understands the attribute to add tracing.
+Calling Python's `greet("Ada")` prints the trace and returns the greeting. The C# call only returns the greeting: adding `[Traced]` alone does not print anything. You need an explicit interceptor, proxy, generator, or other code that understands the attribute to add tracing.
 
 Python evaluates `@traced` at definition time. Each later call executes the wrapper. `P` retains the decorated function's parameter types, and `R` retains its return type. `functools.wraps` copies metadata such as the name and adds `__wrapped__` for introspection.
 

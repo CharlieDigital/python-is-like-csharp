@@ -1,6 +1,6 @@
 # Partial Classes
 
-C# `partial` lets several declarations contribute to one compiled class. I most often see it when generated code needs to share a type with handwritten code. The compiler combines the declarations; there is only one runtime type.
+C# `partial` lets several declarations contribute to one compiled class. It often appears when generated code needs to share a type with handwritten code. The compiler combines the declarations; there is only one runtime type.
 
 Python has no partial classes. A second class declaration with the same name creates a *new* class and rebinds the name. It does not add methods to the first class.
 
@@ -73,7 +73,7 @@ This is a compile-time feature, not a plugin system. A partial method does not c
 
 ## Composition
 
-Let's give a repository a separate audit collaborator. The relationship is explicit in its constructor, and tests can supply another implementation.
+Give a repository a separate audit collaborator. The relationship is explicit in its constructor, and tests can supply another implementation.
 
 <CodeSplitter>
   <template #left>

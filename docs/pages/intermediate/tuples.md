@@ -6,7 +6,7 @@ A Python `tuple` is a real built-in type: an **immutable**, fixed-length sequenc
 
 A C# tuple is a `ValueTuple`, a **struct** with optional **names** for each item (`var me = (Name: "Ada", Age: 36);`).  Names exist only at compile time, but they make code much easier to read.  Python's answer to named items is [`typing.NamedTuple`](https://docs.python.org/3/library/typing.html#typing.NamedTuple).
 
-::: tip Idiomatic Python: which one do I pick?
+::: tip Idiomatic Python: which one should you pick?
 - **`tuple[A, B]`**: return two or three obvious values and unpack them immediately (like `divmod()` or `enumerate()` do).
 - **`NamedTuple`**: a small, immutable record that should still behave like a tuple (unpackable, hashable, cheap).
 - **`@dataclass(frozen=True)` or a Pydantic `BaseModel`**: you want methods, defaults, validation, or you expect the shape to grow.  This is the closest match to a C# `record`.
@@ -116,7 +116,7 @@ Console.WriteLine(candidateName); // "Alan"
   </template>
 </CodeSplitter>
 
-We can still unpack the tuple and rename the items.  Notice what is different:
+You can still unpack the tuple and rename the items.  Notice what is different:
 
 - **Python declares the shape first** (a nominal `class`), so a `Candidate` is a type you can import, annotate, and reuse.  C# tuple names are inline and structural.
 - **A `NamedTuple` is immutable.**  Assigning `ada.name = "x"` raises `AttributeError`.  A C# `ValueTuple` is a struct with *mutable* fields, so `ada.Name = "x"` compiles.

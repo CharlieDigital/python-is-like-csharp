@@ -1,7 +1,7 @@
 # Intro and Motivation
 
 ::: info An AI-translated edition, built for humans
-This guide is an **AI-translated edition** of the human-written [TypeScript is Like C#](https://typescript-is-like-csharp.chrlschn.dev/) guide (the [git history](https://github.com/CharlieDigital/typescript-is-like-csharp) shows it was written by hand).  I ported the structure, voice, and examples to Python, and every code sample here is runnable, type-checked with `ty`, and linted with `ruff`.  It is a **learning resource for humans**: Python developers evaluating C#, and C# developers mapping what they know to modern typed Python.
+This guide is an **AI-translated edition** of the human-written [TypeScript is Like C#](https://typescript-is-like-csharp.chrlschn.dev/) guide (the [git history](https://github.com/CharlieDigital/typescript-is-like-csharp) shows it was written by hand).  The structure, voice, and examples are adapted to Python, and every code sample here is runnable, type-checked with `ty`, and linted with `ruff`.  It is a **learning resource for humans**: Python developers evaluating C#, and C# developers mapping what they know to modern typed Python.
 :::
 
 Many folks haven't followed C# since it was bound to the Windows-only ***.NET Framework*** (dark days...) and carry misperceptions about it.  Today's ***.NET 11*** is open source, cross-platform, and well supported on Windows, Mac, and Linux.
@@ -113,7 +113,7 @@ record EventTypeEditParams(
 
 That is close to identical.  The difference is that in C# this is just *how types work*, while in Python it is a library you chose.  In an untyped handler (`def create(payload: dict)`), nothing checks anything, and `ty` has nothing to say.
 
-[Sam Cox of Tracebit has a great writeup on why they chose C# for the backend](https://tracebit.com/blog/why-tracebit-is-written-in-c-sharp) and outlines many of the motivations I have found compelling:
+[Sam Cox of Tracebit has a great writeup on why they chose C# for the backend](https://tracebit.com/blog/why-tracebit-is-written-in-c-sharp) and outlines many of the compelling motivations:
 
 > Professionally, I’ve worked in large and critical codebases in Python and TypeScript. I’ve seen the value they can bring (ecosystem, hiring, Engineer ramp times) but I’ve also experienced what felt like real drawbacks (dynamic typing, packaging & dependencies, maintaining large codebases).
 
@@ -133,7 +133,7 @@ That is roughly 4x the requests on a twelfth of the memory against FastAPI, and 
 
 ## Packaging and Deployment
 
-`uv` fixed a lot of Python packaging, and I use it daily.  Even so, a Python deploy is an interpreter, a virtual environment, native wheels that must match your platform, and a lockfile.  A .NET deploy is `dotnet publish`: a framework-dependent folder, a self-contained directory, or (with [Native AOT](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)) one native binary with fast startup.  See [Packages vs Projects](./basics/projects.md).
+`uv` fixed a lot of Python packaging and supports everyday workflows.  Even so, a Python deploy is an interpreter, a virtual environment, native wheels that must match your platform, and a lockfile.  A .NET deploy is `dotnet publish`: a framework-dependent folder, a self-contained directory, or (with [Native AOT](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)) one native binary with fast startup.  See [Packages vs Projects](./basics/projects.md).
 
 ## Why C#
 

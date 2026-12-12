@@ -110,7 +110,7 @@ except ValidationError as ex:
     # extra_forbidden ('has_3rd_row',)
 ```
 
-In C#, we fix the same issue with an annotation:
+In C#, fix the same issue with an annotation:
 
 ```csharp{1,6}
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
@@ -144,7 +144,7 @@ Both languages already stop some data quality issues cold.  C# won't assign a `s
 
 In both ecosystems you can tweak serialization with global options as well as per-field attributes.
 
-We'll use this baseline model:
+Use this baseline model:
 
 <CodeSplitter>
   <template #left>
@@ -183,7 +183,7 @@ public record Driver(
 
 ### Write Enum Labels and Camel Case Properties
 
-By default, C# enums are written as their numeric value.  To transmit the label and make sure our properties are `camelCase` instead of `PascalCase`, we set the options.
+By default, C# enums are written as their numeric value.  To transmit the label and make sure the properties are `camelCase` instead of `PascalCase`, set the options.
 
 Python flips it around: a `StrEnum` already writes its value (`"suv"`), and the properties come out as `snake_case`.  If your JSON consumers (a TypeScript frontend, say) want `camelCase`, set an **alias generator**:
 
@@ -369,7 +369,7 @@ For secrets and sensitive values, also look at `pydantic.SecretStr` and `Field(r
 :::
 
 ::: tip
-We'll see in [Databases and ORMs](../intermediate/databases-and-orms.md) why declarative JSON field erasure is very useful.
+See [Databases and ORMs](../intermediate/databases-and-orms.md) for why declarative JSON field erasure is very useful.
 :::
 
 ## Unions
@@ -462,7 +462,7 @@ partial class TransitContext
 C# 15 [unions](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union) and the `System.Text.Json` union support in .NET 11 are preview features.  Syntax and behavior can change before release.
 :::
 
-Notice `extra="forbid"` on the Python side.  Our three cases happen to have distinct required fields, so it isn't strictly needed here.  But as soon as two members overlap or share optional fields, ignoring extras lets several members match and Pydantic has to pick one.  Forbidding extras is the Pydantic equivalent of "the shape must match exactly", and it has the same limit as the C# structural classifier: if the shapes can't be told apart, add a tag (see [Discriminated Unions](#discriminated-unions)).
+Notice `extra="forbid"` on the Python side.  The three cases happen to have distinct required fields, so it isn't strictly needed here.  But as soon as two members overlap or share optional fields, ignoring extras lets several members match and Pydantic has to pick one.  Forbidding extras is the Pydantic equivalent of "the shape must match exactly", and it has the same limit as the C# structural classifier: if the shapes can't be told apart, add a tag (see [Discriminated Unions](#discriminated-unions)).
 
 The `partial class` on the C# side is the source-generated `JsonSerializerContext` pattern, which is also why this example runs as a file-based app without turning off AOT.  Read more about [how partial classes and source generators fit together](../bonus/partial-classes.md#source-generation).  Python has no such step: Pydantic builds its validator and serializer (in Rust) when the class or `TypeAdapter` is created, so there is nothing to generate and no reflection at serialization time.
 

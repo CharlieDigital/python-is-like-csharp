@@ -1,6 +1,6 @@
 # CLI and Tooling
 
-The .NET SDK puts project creation, building, testing, and package management behind `dotnet`. Python has a collection of tools that work together. Here we'll use `uv`, `ruff`, `ty`, `pytest`, and `mise`, which are also used in this repository.
+The .NET SDK puts project creation, building, testing, and package management behind `dotnet`. Python has a collection of tools that work together. This guide uses `uv`, `ruff`, `ty`, `pytest`, and `mise`, which are also used in this repository.
 
 ## Initializing a Project
 

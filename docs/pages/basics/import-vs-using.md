@@ -2,7 +2,7 @@
 
 Python imports modules and binds names from them. C# `using` directives bring namespace members or aliases into scope. Both cut down on repeated qualification, but Python's import also loads and executes module code the first time it is imported.
 
-Python modules usually map to files. C# namespaces are logical names: several files can share one namespace, regardless of their directories. Let's look at the everyday forms first.
+Python modules usually map to files. C# namespaces are logical names: several files can share one namespace, regardless of their directories. Start with the everyday forms.
 
 ## Basics
 
@@ -81,7 +81,7 @@ The Python snippet belongs in a package such as `crm/models/contact.py`, alongsi
 A C# `Address.cs` file can declare `namespace Crm.Models;` too. A consumer in another namespace can write `using Crm.Models;` and use both types. The directory layout is a convention rather than a language requirement.
 
 ::: tip Organize for readers
-C# gives you freedom to place related types from different folders in one namespace. I still like a directory structure that makes a type easy to find. Python's import paths give the filesystem a more direct role in that choice.
+C# gives you freedom to place related types from different folders in one namespace. A directory structure that makes a type easy to find is helpful. Python's import paths give the filesystem a more direct role in that choice.
 :::
 
 ### Packages and `__init__.py`

@@ -6,7 +6,7 @@ By generating code at build time, source generators move work from runtime to th
 
 This also enables certain scenarios that are hard to pull off in Python: the output is plain, ordinary C# that the compiler type-checks like any other code, and it lands in the build output so tools can see it.
 
-In this example below, we use Roslyn to generate a `ProductRepository` automatically when we add an entity type `Product`:
+This example uses Roslyn to generate a `ProductRepository` automatically for an entity type `Product`:
 
 ![Roslyn in action](../../assets/generate-code-2.gif)
 

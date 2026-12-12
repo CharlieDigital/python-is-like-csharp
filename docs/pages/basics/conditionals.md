@@ -2,7 +2,7 @@
 
 Both C# and Python support traditional `if` / `else` branching, but they differ in two places that matter.  First, **truthiness**: Python lets any object sit in an `if` (`if items:` is `False` for an empty list), while C# requires an actual `bool` (`if (items.Count > 0)`).  Second, **`switch`**: Python 3.10 added `match`/`case` structural pattern matching, and C# has had `switch` statements, pattern matching, and switch *expressions* for years.
 
-Python's `match` is more limited than C#'s `switch` in one key way: it is a *statement*, not an expression.  It cannot return a value directly, so there is no direct equivalent of a C# switch expression.  We cover the idioms below.
+Python's `match` is more limited than C#'s `switch` in one key way: it is a *statement*, not an expression.  It cannot return a value directly, so there is no direct equivalent of a C# switch expression.  The idioms follow below.
 
 ## If-Else
 
@@ -61,7 +61,7 @@ if (x is > 0 and < 100 && y != 10) {
 </CodeSplitter>
 
 ::: tip
-See below for how we can combine *pattern matching* with `if` conditions and `match`.
+See below for how to combine *pattern matching* with `if` conditions and `match`.
 :::
 
 ## Equality and Truthiness
@@ -229,7 +229,7 @@ if (acct is ("Diamond", >= 100_000)) {
   </template>
 </CodeSplitter>
 
-Here again, we use a tuple type, but we can also match on a class.  Python dataclasses support positional and keyword patterns out of the box:
+This example uses a tuple type, but you can also match on a class.  Python dataclasses support positional and keyword patterns out of the box:
 
 <CodeSplitter>
   <template #left>

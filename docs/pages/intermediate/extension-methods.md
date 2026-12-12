@@ -2,7 +2,7 @@
 
 In C#, **extension methods** add methods to an existing type without touching its source.  You write them in a static class, mark the first parameter with `this`, and call them as if they were part of the type.  This is how LINQ works: `Where()` and `Select()` are extension methods on `IEnumerable<T>`.
 
-***Python has no extension methods.***  There is no syntax for "add a method to a class I don't own and make it look native".  What Python *does* have is a different set of tools that cover the same use cases, and one tool you should leave alone: **monkey-patching**, which means assigning a new attribute to someone else's class at runtime.  JavaScript developers do this with `Array.prototype`.  Python allows it on your own classes, forbids it on built-ins like `str` and `list`, and every type checker will tell you it is a bad idea.
+***Python has no extension methods.***  There is no syntax for "add a method to a class you do not own and make it look native".  What Python *does* have is a different set of tools that cover the same use cases, and one tool you should leave alone: **monkey-patching**, which means assigning a new attribute to someone else's class at runtime.  JavaScript developers do this with `Array.prototype`.  Python allows it on your own classes, forbids it on built-ins like `str` and `list`, and every type checker will tell you it is a bad idea.
 
 ::: tip Idiomatic Python: write a function
 When a C# developer would write an extension method, a Python developer writes a **plain function** in a module and imports it.  The call looks like `print_person(ada)` instead of `ada.Print()`.  You lose the dot-completion in the editor.  You gain explicit imports (you can see where every helper came from), no global side effects, and full type checking.
@@ -83,7 +83,7 @@ getattr(ada, "print")()  # "Ada Lovelace"
 
 It runs.  It is still an anti-pattern:
 
-- **Type checkers cannot see it.**  `ada.print()` is an error in `ty` and `mypy`, so you end up with `getattr(...)` or `# type: ignore` (note that we had to use `getattr` above to get the example to pass `ty`).
+- **Type checkers cannot see it.**  `ada.print()` is an error in `ty` and `mypy`, so you end up with `getattr(...)` or `# type: ignore` (the example above uses `getattr` to pass `ty`).
 - **It is global.**  Every module in the process now sees the patched class, and the result depends on import order.
 - **It collides.**  If the library adds a `print` method in a later release, one of the two wins and nothing tells you.
 - **Built-ins are protected on purpose.**  CPython refuses to patch the built-in types:

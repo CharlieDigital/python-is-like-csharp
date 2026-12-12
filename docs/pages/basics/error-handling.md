@@ -4,7 +4,7 @@ Error handling in both languages is mostly congruent (as opposed to Go, for exam
 
 Error handling in C# is centered around **exceptions**, which are objects that derive from `System.Exception`.  Python is the same: only objects that derive from `BaseException` can be raised, and `raise "oops"` is a `TypeError`.
 
-The real difference is *philosophical*.  In C#, exceptions are expensive and the idiom is to check first (`TryParse`, `ContainsKey`).  In Python, exceptions are cheap and the idiom is to try first and handle the failure.  We will get to that in [EAFP vs LBYL](#eafp-vs-lbyl).
+The real difference is *philosophical*.  In C#, exceptions are expensive and the idiom is to check first (`TryParse`, `ContainsKey`).  In Python, exceptions are cheap and the idiom is to try first and handle the failure.  See [EAFP vs LBYL](#eafp-vs-lbyl).
 
 ## Throwing Exceptions
 
@@ -114,7 +114,7 @@ class NotFoundException(
 [PEP 8](https://peps.python.org/pep-0008/#exception-names) names exception classes `NotFoundError`, not `NotFoundException`.  Python's own are `ValueError`, `KeyError`, and `TimeoutError`.  C# names them `...Exception`.
 :::
 
-Now we can filter on the type of exception.  The mechanism is similar in both languages: the first matching clause wins, so put the specific ones first.
+Now you can filter on the type of exception.  The mechanism is similar in both languages: the first matching clause wins, so put the specific ones first.
 
 <CodeSplitter>
   <template #left>

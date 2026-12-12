@@ -2,7 +2,7 @@
 
 SQLAlchemy and Entity Framework Core both map objects to database tables and translate queries into SQL. SQLAlchemy separates its SQL expression language from its ORM. EF Core builds queries with LINQ and tracks entities in a `DbContext`.
 
-We will use a race results example: runners enter races, and a result records a position and time. The Python companion uses SQLAlchemy 2.0 style mappings and SQLite by default. The C# companion uses EF Core and PostgreSQL. Those provider choices matter when we compare SQL, types, and migrations.
+Use a race results example: runners enter races, and a result records a position and time. The Python companion uses SQLAlchemy 2.0 style mappings and SQLite by default. The C# companion uses EF Core and PostgreSQL. Those provider choices matter when comparing SQL, types, and migrations.
 
 ::: tip Source code
 See [`sqlalchemy-api`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/sqlalchemy-api/) and [`ef-api`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/ef-api/). The snippets below shorten the existing models or illustrate additions such as Alembic migrations. They are not all complete files.

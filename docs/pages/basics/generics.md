@@ -1,8 +1,8 @@
 # Generics
 
-Generics let us write a class or function once while keeping the relationship between its input and output types. A `Box[str]` holds a string; a `Box[int]` holds an integer. A type checker can catch a mix-up before we run the program.
+Generics let you write a class or function once while keeping the relationship between its input and output types. A `Box[str]` holds a string; a `Box[int]` holds an integer. A type checker can catch a mix-up before you run the program.
 
-Python's modern syntax puts the type parameters after the class or function name. C# uses angle brackets in the same position. The two type systems differ at runtime, so let's start with a class and then look at that difference.
+Python's modern syntax puts the type parameters after the class or function name. C# uses angle brackets in the same position. The two type systems differ at runtime. Start with a class, then look at that difference.
 
 ## Generic Classes
 
@@ -42,7 +42,7 @@ This is different from accepting `object`: a generic keeps the connection betwee
 
 ### Bounds
 
-Sometimes we want to call a method on the value. A bound tells the checker which operations are available while preserving the more specific type passed by the caller.
+Sometimes you need to call a method on the value. A bound tells the checker which operations are available while preserving the more specific type passed by the caller.
 
 <CodeSplitter>
   <template #left>

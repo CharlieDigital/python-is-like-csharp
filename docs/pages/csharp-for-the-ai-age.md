@@ -262,7 +262,7 @@ Rust will offer the highest performance with the lowest resource usage, but .NET
 
 ## Performance, Capacity, and Throughput
 
-Something that doesn't change is that *C# is still fast*.  In fact, I would make the case that AI generated C# has a high chance of being faster than hand-rolled C# because the advanced techniques are now more accessible than ever.  From using array pools to `Span<T>` to unmanaged memory to `System.Threading.Channels`; techniques that would have required more expertise in the past to use are now within reach of every developer.
+Something that doesn't change is that *C# is still fast*.  In fact, AI generated C# has a high chance of being faster than hand-rolled C# because the advanced techniques are now more accessible than ever.  From using array pools to `Span<T>` to unmanaged memory to `System.Threading.Channels`; techniques that would have required more expertise in the past to use are now within reach of every developer.
 
 The .NET runtime is very competitive and up there with Rust and Go.  Why does this matter?  At the end of the day, runtime performance (in terms of request throughput) and efficiency (in terms of memory usage) result in a more compact infrastructure footprint for the same volume and cost.
 
@@ -320,7 +320,7 @@ C#, .NET, and the large set of first-party dependencies get regular security upd
 
 Traditionally, one of the biggest draws of Python has been the breadth of libraries and packages available, especially for data and ML.  That is still true, and .NET will not catch up there.  For *backend web services*, though, .NET has a smaller ecosystem of packages that have high community concentration (meaning many projects use the same defaults).
 
-However, I sense that the paradigm is changing now.  Like other ecosystems, C# is seeing a surge of open source projects from developers now building with AI.  But more importantly, the gap in ecosystem size is less important than ever because AI can build the necessary tooling, tuned to the needs of the team.  And where you do need a Python library, a Python sidecar service next to a .NET API is a common, workable split.
+However, the paradigm is changing now.  Like other ecosystems, C# is seeing a surge of open source projects from developers now building with AI.  But more importantly, the gap in ecosystem size is less important than ever because AI can build the necessary tooling, tuned to the needs of the team.  And where you do need a Python library, a Python sidecar service next to a .NET API is a common, workable split.
 
 ::: tip 🔑 Key takeaway
 .NET's OSS ecosystem (few, high community concentration) has often left gaps compared to the richness of the Python ecosystem (many, low community concentration) which made it less attractive when packages were available off the shelf.  However, agents can now bridge that gap easily.
@@ -332,7 +332,7 @@ The debate on whether programming languages matter seems misguided in some respe
 
 For certain, aspects like the type system as well as support for static analysis improve agent performance.  Platform capabilities like source generation allow agents to reduce both context in and out.  And having a professionally maintained, secure framework and runtime means that teams reduce exposure to rapid, AI-assisted software exploits.
 
-In this era, I think teams should strongly reconsider .NET and C# as an alternative to Python on the backend for high-volume, production systems, and keep Python for what it does best.
+In this era, teams should strongly reconsider .NET and C# as an alternative to Python on the backend for high-volume, production systems, and keep Python for what it does best.
 
 ## Read More
 

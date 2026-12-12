@@ -1,8 +1,8 @@
 # FastAPI vs ASP.NET Core Minimal API
 
-FastAPI and ASP.NET Core Minimal APIs both let us start with a function and an HTTP route. FastAPI reads Python type annotations and Pydantic models to parse requests and describe an OpenAPI schema. Minimal APIs bind C# handler parameters and use the ASP.NET Core service container.
+FastAPI and ASP.NET Core Minimal APIs both let you start with a function and an HTTP route. FastAPI reads Python type annotations and Pydantic models to parse requests and describe an OpenAPI schema. Minimal APIs bind C# handler parameters and use the ASP.NET Core service container.
 
-I like both for small services. The differences become more useful when we add validation, a dependency with a lifetime, and a second group of routes. Let's build those pieces using the companion apps.
+Both work well for small services. The differences become more useful when you add validation, a dependency with a lifetime, and a second group of routes. Build those pieces using the companion apps.
 
 ::: tip Source code
 See [`fastapi-app`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/fastapi-app/) and [`webapi-carter`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/webapi-carter/). The separate [`webapi-minimal`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/webapi-minimal/) project contains the stock Minimal API example. Some snippets below are shortened or extend those apps to illustrate a feature.

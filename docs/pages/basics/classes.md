@@ -147,7 +147,7 @@ iphone.Call(1234567); // "Calling: 1234567"
 A Python class with nothing in it still needs a body, so `pass` (or `...`) stands in for `{ }`.  Python also has no `new`: calling the class creates the instance.
 
 ::: warning Python allows multiple inheritance
-C# lets a class inherit from exactly one base class (plus any number of interfaces).  Python lets you list several: `class C(A, B)`.  Method lookup follows the *method resolution order* (MRO), which `C.__mro__` will show you.  It works, and it's how mixins are built, but I'd keep it to one real base class plus small mixins.  We'll see the mixin pattern in [Extension Methods](../intermediate/extension-methods.md).
+C# lets a class inherit from exactly one base class (plus any number of interfaces).  Python lets you list several: `class C(A, B)`.  Method lookup follows the *method resolution order* (MRO), which `C.__mro__` will show you.  It works, and it's how mixins are built, but prefer one real base class plus small mixins.  See the mixin pattern in [Extension Methods](../intermediate/extension-methods.md).
 :::
 
 ## Interfaces
@@ -328,7 +328,7 @@ A few notes on what the Python side does differently:
 
 ## Record Classes
 
-C# [record classes](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) give immutability and value equality through positional properties in the constructor (we won't cover `record struct` here).  A frozen `@dataclass` is the closest Python match.
+C# [record classes](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) give immutability and value equality through positional properties in the constructor (this guide does not cover `record struct`).  A frozen `@dataclass` is the closest Python match.
 
 <CodeSplitter>
   <template #left>
@@ -434,7 +434,7 @@ Here's how the three map to each other:
 Immutable types have limits when it comes to ORMs.  C# records don't play well with Entity Framework change tracking, and a frozen dataclass is a poor fit for a SQLAlchemy model.  Use immutable types for truly immutable data (DTOs, value objects, messages) and not for your database entities.
 :::
 
-We can use these types to emulate `const` to some extent by wrapping our values:
+Use these types to emulate `const` to some extent by wrapping values:
 
 <CodeSplitter>
   <template #left>
@@ -528,7 +528,7 @@ named = ContactTuple("Charles", "Babbage")
 typed: ContactDict = {"first_name": "Charles", "last_name": "Babbage"}
 ```
 
-We'll encounter anonymous types again in [LINQ](../intermediate/linq.md), and tuples in [Tuples](../intermediate/tuples.md).
+See anonymous types again in [LINQ](../intermediate/linq.md), and tuples in [Tuples](../intermediate/tuples.md).
 
 ## Class Detection
 
@@ -625,7 +625,7 @@ CheckDevice(new ApplePhone(16));
 In Python, `case ApplePhone(version=v) if v >= 15` matches the type, binds the attribute to `v`, and then applies the guard.  C# folds the condition into the pattern itself (`{ Version: >= 15 }`).  Both read very well, and both let you skip a chain of `if isinstance(...)` checks.
 
 ::: tip Idiomatic Python: prefer polymorphism, then `match`
-A long `isinstance` chain is a sign that behavior wants to live on the classes (`device.describe()`).  When you can't edit the classes, or when the data is a closed set of variants, `match` is the clean choice.  In the [reflection](../advanced/reflection.md) section, we'll look at inspecting type metadata at runtime.
+A long `isinstance` chain is a sign that behavior wants to live on the classes (`device.describe()`).  When you can't edit the classes, or when the data is a closed set of variants, `match` is the clean choice.  In the [reflection](../advanced/reflection.md) section, the guide covers inspecting type metadata at runtime.
 :::
 
 ## Type Unions
@@ -691,7 +691,7 @@ TransitOption ChooseTransit(int n) {
   </template>
 </CodeSplitter>
 
-Because the types are real classes, we can use them with `match` (and `ty` tells us if we forget a case when we end with `assert_never`):
+Because the types are real classes, you can use them with `match` (and `ty` reports a missing case when you end with `assert_never`):
 
 ```python
 match choose_transit(5):
@@ -708,7 +708,7 @@ match choose_transit(5):
 C# unions also come in generic flavors (`Option<T>`), play well with `null` and `default`, and have a sibling feature for cases that share a base type (`closed` hierarchies).  Check out [Unions and Closed Hierarchies](./unions-and-closed-hierarchies.md) for the deep dive, including Pydantic discriminated unions for JSON.
 
 ::: info Stuck on .NET 10 or earlier?
-Before C# 15, the way to get unions was a package: [OneOf](https://github.com/mcintyre321/OneOf) or [dunet](https://github.com/domn1995/dunet).  Both still work, but on .NET 11 I'd reach for the native `union`.
+Before C# 15, the way to get unions was a package: [OneOf](https://github.com/mcintyre321/OneOf) or [dunet](https://github.com/domn1995/dunet).  Both still work, but on .NET 11 prefer the native `union`.
 :::
 
 ## Run the Examples

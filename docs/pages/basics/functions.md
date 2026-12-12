@@ -121,7 +121,7 @@ contacts.ForEach(c => Console.WriteLine(c));
 </CodeSplitter>
 
 ::: tip
-Here we get a first taste of .NET's LINQ (Language Integrated Query), which is where lambdas really earn their keep.  We'll dig into it in [LINQ](../intermediate/linq.md).
+Here is a first taste of .NET's LINQ (Language Integrated Query), which is where lambdas really earn their keep.  Read more in [LINQ](../intermediate/linq.md).
 :::
 
 ::: tip Idiomatic Python: pass the function, not a lambda wrapper
@@ -363,7 +363,7 @@ Like JavaScript, Python functions are first-class objects.  C# represents them w
 |**Two args, returns `R`**|`Func<A, B, R>`|`Callable[[A, B], R]`|
 |**Any args (escape hatch)**|`Delegate`|`Callable[..., Any]`|
 
-Therefore, we can freely pass functions around, and lambda closures behave much like they do in C# (with some edge cases in .NET because of the multi-threaded runtime).
+Therefore, you can freely pass functions around, and lambda closures behave much like they do in C# (with some edge cases in .NET because of the multi-threaded runtime).
 
 <CodeSplitter>
   <template #left>

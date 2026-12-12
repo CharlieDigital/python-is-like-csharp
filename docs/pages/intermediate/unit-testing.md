@@ -8,7 +8,7 @@ The style is the bigger difference.  C# test frameworks are **class-based** and 
 
 ## Setup
 
-For Python, we'll use [pytest](https://docs.pytest.org/) and for C#, we'll give an up-and-coming library [TUnit](https://thomhurst.github.io/TUnit/) a try!
+For Python, use [pytest](https://docs.pytest.org/) and for C#, give an up-and-coming library [TUnit](https://thomhurst.github.io/TUnit/) a try!
 
 <CodeSplitter>
   <template #left>
@@ -51,7 +51,7 @@ dotnet sln add src/csharp/tunit-example
   </template>
 </CodeSplitter>
 
-Python needs no test project.  The tests are just more `.py` files, and you run them with `uv run pytest`.  The only configuration we set is for async tests:
+Python needs no test project.  The tests are just more `.py` files, and you run them with `uv run pytest`.  The only configuration needed is for async tests:
 
 ```toml
 # pyproject.toml
@@ -65,7 +65,7 @@ On the C# side, TUnit 1.x runs on [`Microsoft.Testing.Platform`](https://learn.m
 💡 The source code for this walkthrough is available in GitHub [for Python](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/pytest-example) and [for .NET](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/tunit-example).
 :::
 
-I find pytest to be quite nice in several ways:
+Pytest has several useful features:
 
 1. The failure output is excellent.  pytest rewrites `assert a == b` so it shows a diff of the two sides, with no assertion library to learn.
 2. It has strong options for selecting tests: `-k "handle"` filters by name, `--lf` re-runs only the last failures, `-x` stops at the first failure, and `-n auto` (with `pytest-xdist`) runs tests in parallel.
@@ -73,7 +73,7 @@ I find pytest to be quite nice in several ways:
 
 ## Basics
 
-Let's create a simple model and a simple set of tests.
+Create a simple model and a simple set of tests.
 
 <CodeSplitter>
   <template #left>
@@ -300,11 +300,11 @@ public async Task Handle_For_Many_Emails(
 
 ## Mocking
 
-Let's expand our model with a service and repository that interfaces with the database.
+Expand the model with a service and repository that interfaces with the database.
 
-Unless we're writing integration tests, we want to replace the `UserRepository` with a mock so we don't write to the database while we are testing our code.
+For unit tests, replace the `UserRepository` with a mock to avoid database writes.
 
-Python ships with [`unittest.mock`](https://docs.python.org/3/library/unittest.mock.html) in the standard library, and pytest works with it directly.  For C#, we'll use [NSubstitute](https://nsubstitute.github.io/).
+Python ships with [`unittest.mock`](https://docs.python.org/3/library/unittest.mock.html) in the standard library, and pytest works with it directly.  For C#, use [NSubstitute](https://nsubstitute.github.io/).
 
 <CodeSplitter>
   <template #left>

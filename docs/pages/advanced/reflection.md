@@ -4,7 +4,7 @@ Python is a reflective language by default.  Classes are live objects, every ins
 
 In C#, the compiler bakes full type metadata straight into the compiled assembly -- types, properties, parameter types, generics, attributes, and visibility.  [`System.Reflection`](https://learn.microsoft.com/en-us/dotnet/fundamentals/reflection/overview) lets you read that metadata at runtime, which is how .NET's DI container, EF Core, ASP.NET Core routing, and `System.Text.Json` work without making you write a second schema by hand.
 
-So the *capability* is similar, but the *feel* is different.  In Python, reflection is just ordinary code that you can run against anything at any time (including patching things at runtime).  In C#, reflection is a read-mostly view of immutable, compiler-checked metadata, and it comes with a cost and a few caveats we'll cover [at the end](#the-catch-performance-and-native-aot).
+So the *capability* is similar, but the *feel* is different.  In Python, reflection is just ordinary code that you can run against anything at any time (including patching things at runtime).  In C#, reflection is a read-mostly view of immutable, compiler-checked metadata, and it comes with a cost and a few caveats covered [at the end](#the-catch-performance-and-native-aot).
 
 ## Inspecting Types and Properties
 

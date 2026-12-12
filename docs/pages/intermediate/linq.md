@@ -29,7 +29,7 @@ Be sure to check out [Databases and ORMs](./databases-and-orms.md).  C# LINQ can
 
 ## Setup
 
-Our examples below assume the following starting model:
+The examples below assume the following starting model:
 
 <CodeSplitter>
   <template #left>
@@ -139,7 +139,7 @@ var backendNames = candidates.Where(
   </template>
 </CodeSplitter>
 
-Notice that the Python results are real `list` objects (the comprehension ran).  The C# results are queries that have not run yet.  We'll come back to that in [Lazy vs Eager](#lazy-vs-eager).
+Notice that the Python results are real `list` objects (the comprehension ran).  The C# results are queries that have not run yet.  See [Lazy vs Eager](#lazy-vs-eager).
 
 Finding a single match:
 
@@ -171,7 +171,7 @@ var ada = candidates.FirstOrDefault(
 
 `next()` pulls the first item from the generator expression and stops.  Without the `None` default it raises `StopIteration` when nothing matches, which is the Python version of `First()` throwing `InvalidOperationException`.
 
-Here, we find the min and max:
+Here, find the min and max:
 
 <CodeSplitter>
   <template #left>
@@ -302,7 +302,7 @@ The argument to `sum()` is a generator expression, so no intermediate list is bu
 
 ## Lazy vs Eager
 
-This is the part of LINQ that trips people up in both directions.  Here is the same experiment on both sides: build a pipeline with a side effect so we can see *when* it runs.
+This is the part of LINQ that trips people up in both directions.  Here is the same experiment on both sides: build a pipeline with a side effect to see *when* it runs.
 
 <CodeSplitter>
   <template #left>
@@ -378,7 +378,7 @@ For everything that is not a filter, a projection, or a simple aggregate, look i
 | `Reverse`                  | `reversed(xs)` or `xs[::-1]`                           |
 
 ::: warning `groupby` needs sorted input
-`itertools.groupby` groups *consecutive* equal keys, like a Unix `uniq`.  LINQ's `GroupBy` groups the whole sequence.  Sort by the same key first, or collect into a `defaultdict(list)` as we did above.
+`itertools.groupby` groups *consecutive* equal keys, like a Unix `uniq`.  LINQ's `GroupBy` groups the whole sequence.  Sort by the same key first, or collect into a `defaultdict(list)` as shown above.
 
 ```python
 by_position = sorted(candidates, key=attrgetter("position"))
@@ -393,7 +393,7 @@ There is no `Take`/`Skip` slicing on generators (`gen[1:3]` fails because a gene
 
 .NET 11 adds [`FullJoin`](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries#linq-join-improvements) to LINQ.  It returns the matches *plus* the rows that only exist on one side.
 
-Say we have one list of candidates and one list of people who were assigned an interview:
+Suppose you have one list of candidates and one list of people who were assigned an interview:
 
 <CodeSplitter>
   <template #left>
@@ -450,6 +450,6 @@ For large lists, build a `dict` keyed by the join key instead of using `in` on a
 
 ## Read More
 
-C#'s `System.Linq` library has more operators than what we covered here.  [Check out the docs for more examples](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-11.0) including `.Min()`/`.Max()`, `.Skip()`, `.Take()`, `.TakeWhile()`, and more.
+C#'s `System.Linq` library has more operators than those covered here.  [Check out the docs for more examples](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-11.0) including `.Min()`/`.Max()`, `.Skip()`, `.Take()`, `.TakeWhile()`, and more.
 
-On the Python side, the [itertools recipes](https://docs.python.org/3/library/itertools.html#itertools-recipes) section is the best reference for building your own operators.  We'll also look at how LINQ gets used in .NET's first party ORM, [Entity Framework Core](./databases-and-orms.md), and how Python covers the same ground with SQLAlchemy.
+On the Python side, the [itertools recipes](https://docs.python.org/3/library/itertools.html#itertools-recipes) section is the best reference for building your own operators.  See how LINQ gets used in .NET's first party ORM, [Entity Framework Core](./databases-and-orms.md), and how Python covers the same ground with SQLAlchemy.
