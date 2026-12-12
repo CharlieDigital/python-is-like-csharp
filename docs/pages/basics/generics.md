@@ -1,8 +1,10 @@
 # Generics
 
-Generics let you write a class or function once while keeping the relationship between its input and output types. A `Box[str]` holds a string; a `Box[int]` holds an integer. A type checker can catch a mix-up before you run the program.
+Generics let you write a class or function once while preserving the relationship between its input and output types. A `Box[str]` describes a box of strings, while a `Box[int]` describes a box of integers. A type checker can catch a mix-up before the program runs.
 
-Python's modern syntax puts the type parameters after the class or function name. C# uses angle brackets in the same position. The two type systems differ at runtime. Start with a class, then look at that difference.
+Python's PEP 695 syntax puts type parameters after the name, as in `def first[T](...)` or `class Box[T]`. These annotations guide static checkers; they do not enforce the parameter type on instances at runtime. Some type objects retain metadata: for example, `typing.get_args(Box[str])` can retrieve `str`, but an ordinary `Box[str]` instance does not enforce that argument.
+
+C# generics are *reified*: the CLR knows the constructed type at runtime, and generic code can inspect `typeof(T)`. The runtime specializes generic code for value types, so a `List<int>` stores integers without boxing each one. Python's type hints and C#'s runtime checks therefore offer different guarantees, even when the declarations look similar.
 
 ## Generic Classes
 

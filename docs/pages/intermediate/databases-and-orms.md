@@ -1,8 +1,20 @@
 # Databases and ORMs
 
-SQLAlchemy and Entity Framework Core both map objects to database tables and translate queries into SQL. SQLAlchemy separates its SQL expression language from its ORM. EF Core builds queries with LINQ and tracks entities in a `DbContext`.
+An object-relational mapper (ORM) helps bridge application objects and relational tables. ORMs map query results to domain models, simplify reads and writes, and often provide schema migration tools or integrations for tracking database changes. You still need to understand the SQL and database behavior underneath those objects.
+
+Microsoft provides [**Entity Framework Core (EF Core)**](https://learn.microsoft.com/en-us/ef/core/), a first-party ORM with support for many database providers. Other .NET choices include [**NHibernate**](https://nhibernate.info/), a full ORM, and [**Dapper**](https://github.com/DapperLib/Dapper), a micro-ORM that maps query results while leaving SQL in your hands.
+
+In Python, [**SQLAlchemy 2.0**](https://docs.sqlalchemy.org/en/20/) is a dominant ORM and also provides Core, a SQL expression toolkit that can be used without the ORM. [**SQLModel**](https://sqlmodel.tiangolo.com/), from the creator of FastAPI, brings Pydantic and SQLAlchemy together. The [**Django ORM**](https://docs.djangoproject.com/en/stable/topics/db/queries/) is a batteries-included, ActiveRecord-style option for Django apps.
+
+For smaller projects or async applications, consider [**Peewee**](https://docs.peewee-orm.com/), [**Tortoise ORM**](https://tortoise.github.io/), or direct PostgreSQL access with [**asyncpg**](https://magicstack.github.io/asyncpg/current/) and [**psycopg 3**](https://www.psycopg.org/psycopg3/docs/). The last two are database drivers rather than ORMs, so you write the SQL and handle object mapping yourself.
+
+This page compares SQLAlchemy 2.0 (plus SQLModel) with EF Core, including how LINQ makes typed CRUD queries fluid. SQLAlchemy separates its SQL expression language from its ORM; EF Core tracks entities in a `DbContext`.
 
 Use a race results example: runners enter races, and a result records a position and time. The Python companion uses SQLAlchemy 2.0 style mappings and SQLite by default. The C# companion uses EF Core and PostgreSQL. Those provider choices matter when comparing SQL, types, and migrations.
+
+::: tip A focus on productivity
+Look for the notes on LINQ, change tracking, and migrations. EF Core can reduce repetitive database code, especially when a team keeps its models and queries strongly typed.
+:::
 
 ::: tip Source code
 See [`sqlalchemy-api`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/sqlalchemy-api/) and [`ef-api`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/ef-api/). The snippets below shorten the existing models or illustrate additions such as Alembic migrations. They are not all complete files.

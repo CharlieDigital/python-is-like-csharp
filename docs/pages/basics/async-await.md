@@ -1,6 +1,14 @@
 # Async/Await
 
-Python and C# use `async` and `await` to write asynchronous code without nesting callbacks. While an operation waits for I/O, other work can proceed. The details of when work starts and where continuations run are worth knowing.
+Python and C# use `async` and `await` to express work that can pause while an I/O operation completes. In Python, calling an `async def` function creates a coroutine; `asyncio.run` starts an event loop to run it, and `TaskGroup` can manage related concurrent tasks. A typical event loop runs tasks cooperatively on one thread: a task must yield control before another can run.
+
+Blocking I/O or CPU-heavy work inside a coroutine holds up that loop. Use an async library for I/O, or move blocking work to a thread or process as appropriate. The GIL limits parallel Python bytecode execution in standard CPython builds; free-threaded builds change that constraint, but they do not make a single event loop run its tasks in parallel.
+
+C# async methods commonly return `Task` or `ValueTask`. Their continuations can run on the multi-threaded .NET ThreadPool, although async I/O does not require a thread to wait for completion.
+
+::: warning Runtime Async
+.NET 11 includes [Runtime Async](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async), a runtime-managed approach to async execution. Check the linked documentation for its availability and project settings.
+:::
 
 ## Basics
 

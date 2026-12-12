@@ -1,6 +1,10 @@
 # How Do I Set up Formatters & Type Checkers?
 
-Run a formatter and type checker before reviewing code, especially code written by an AI agent. These checks catch inconsistent formatting and type errors early; they do not replace tests or review.
+A formatter settles routine layout choices before a code review begins. A linter catches suspicious patterns, and a type checker catches mismatched types. Run all three alongside tests, especially when reviewing code written by an AI agent: a clean format does not prove that the program works.
+
+Modern Python projects can use the Rust-powered [Ruff](https://docs.astral.sh/ruff/) for formatting and linting, with [ty](https://docs.astral.sh/ty/), mypy, or Pyright for type checking. Tool settings commonly live together in `pyproject.toml`, so local runs and CI can use the same rules. Ruff does not replace a type checker; each tool checks a different part of the code.
+
+.NET includes [`dotnet format`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-format), which can apply formatting and analyzer fixes using settings from `.editorconfig`. Roslyn analyzers report code quality and style issues during builds and in editors. For a more opinionated formatter, [CSharpier](https://csharpier.com/) offers an alternative with fewer formatting choices to debate.
 
 ## Python
 

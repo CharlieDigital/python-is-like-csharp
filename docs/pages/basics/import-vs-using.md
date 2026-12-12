@@ -1,8 +1,10 @@
 # `import` vs `using`
 
-Python imports modules and binds names from them. C# `using` directives bring namespace members or aliases into scope. Both cut down on repeated qualification, but Python's import also loads and executes module code the first time it is imported.
+Python imports modules and binds names from them; C# `using` directives bring namespace members or aliases into scope. Both reduce repeated qualification, but an import also loads a Python module and executes its top-level code on the first import. Later imports normally reuse the cached module.
 
-Python modules usually map to files. C# namespaces are logical names: several files can share one namespace, regardless of their directories. Start with the everyday forms.
+Python's module names follow file and package paths. Use `import` to bind a module or `from ... import` to bind specific names; a package commonly has an `__init__.py` file, although namespace packages can omit it. Import-time execution also makes circular imports tricky: one module may try to access a name in another before that name has been defined.
+
+C# namespaces are logical names rather than physical paths. Several files in different directories can share a `namespace`, and a file can declare a namespace unrelated to its location. A `using` directive does not execute a module; `global using` makes a namespace or alias available across the project, without repeating the directive in every file.
 
 ## Basics
 

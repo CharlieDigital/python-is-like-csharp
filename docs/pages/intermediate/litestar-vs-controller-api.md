@@ -1,8 +1,14 @@
 # Litestar vs ASP.NET Core Controller API
 
-Litestar and ASP.NET Core both support organizing HTTP endpoints into controllers. Litestar's controllers group decorated Python methods; ASP.NET Core controllers group C# actions marked with attributes. Both can bind request data, resolve dependencies, and generate an API description.
+[**Litestar**](https://litestar.dev/) is a structured ASGI framework for Python APIs. Its class-based `Controller`s group decorated route handlers, while built-in dependency injection, guards, and middleware give applications places to put shared behavior. Litestar generates OpenAPI documentation and supports Scalar for browsing it; request and response models can use Pydantic or `msgspec`.
 
-The syntax looks familiar across the two stacks, but the pieces run at different times. A Python decorator executes as the class is defined. A C# attribute supplies metadata that ASP.NET Core reads when it builds the endpoint pipeline.
+[**ASP.NET Core Controller APIs**](https://learn.microsoft.com/en-us/aspnet/core/web-api/) organize C# actions into convention-driven MVC controllers. The framework supplies dependency injection with transient, scoped, and singleton lifetimes, and can generate OpenAPI documents from endpoint metadata when configured. Kestrel handles requests through a multi-threaded, asynchronous pipeline designed for high throughput.
+
+Both frameworks bind request data, resolve dependencies, and describe endpoints, but their runtime models differ. A Python decorator executes when its class is defined; a C# attribute supplies metadata that ASP.NET Core reads when it builds the endpoint pipeline. Litestar runs on an ASGI server such as Uvicorn, while ASP.NET Core commonly uses Kestrel. Each stack can share validation and authorization rules across related routes.
+
+::: tip If your team uses class-based controllers
+The mental model transfers readily: group related routes in a controller and move shared services into injected dependencies. Check the details of dependency lifetimes and request handling when translating between the two frameworks.
+:::
 
 ::: tip Source code
 See [`litestar-app`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/litestar-app/) and [`webapi-controllers`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/webapi-controllers/).  A few C# snippets extend the minimal controller project to show matching validation, authorization, and middleware features side by side.

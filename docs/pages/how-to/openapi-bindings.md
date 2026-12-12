@@ -1,6 +1,10 @@
 # How Do I Interface with the Backend?
 
-OpenAPI describes the HTTP boundary. Generate clients from that contract so frontend types follow the API instead of a handwritten copy.
+OpenAPI describes an HTTP API as a contract: paths, request and response schemas, and other details a client needs. For a cross-language team, that contract gives a Python client and a C# backend a shared reference instead of two handwritten copies of the same models. It can also feed API documentation and gateway configuration.
+
+ASP.NET Core can generate an OpenAPI document with `Microsoft.AspNetCore.OpenApi`. It uses runtime type and endpoint metadata, including handler parameters and typed results, to build schemas and describe operations; additional metadata may be needed for details that cannot be inferred. [Scalar](https://scalar.com/) can display the document as interactive API documentation.
+
+From that document, [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) can generate a typed Python client, while [datamodel-code-generator](https://github.com/koxudaxi/datamodel-code-generator) can generate Python models. The direction can also be reversed: publish a FastAPI OpenAPI document and generate a C# client from it. Regenerate and review bindings when the contract changes, and test the actual requests and responses against the API.
 
 ## FastAPI
 

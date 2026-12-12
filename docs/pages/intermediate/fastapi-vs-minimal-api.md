@@ -1,8 +1,12 @@
 # FastAPI vs ASP.NET Core Minimal API
 
-FastAPI and ASP.NET Core Minimal APIs both let you start with a function and an HTTP route. FastAPI reads Python type annotations and Pydantic models to parse requests and describe an OpenAPI schema. Minimal APIs bind C# handler parameters and use the ASP.NET Core service container.
+**FastAPI** and **ASP.NET Core Minimal APIs** both let you start with a function and an HTTP route. FastAPI builds on [Starlette](https://www.starlette.io/) and [Pydantic v2](https://docs.pydantic.dev/latest/) and runs as an ASGI application on a server such as [Uvicorn](https://www.uvicorn.org/). Python type hints and Pydantic models drive request parsing, validation, and automatic OpenAPI documentation.
 
-Both work well for small services. The differences become more useful when you add validation, a dependency with a lifetime, and a second group of routes. Build those pieces using the companion apps.
+Async handlers can serve other requests while waiting on network or database I/O. CPU-bound Python work has different limits: on a standard GIL-enabled CPython build, Python threads do not run Python bytecode in parallel. Multiple Uvicorn workers, or Uvicorn workers managed by Gunicorn, use separate processes to scale across CPU cores. Blocking work still needs care inside async handlers.
+
+**Minimal APIs**, introduced in .NET 6, use C# handler parameters for binding and run on ASP.NET Core's asynchronous pipeline, typically hosted by the multi-threaded Kestrel server. The platform includes dependency injection, authentication, authorization, and rate-limiting middleware, plus OpenAPI document generation when configured. These features still need appropriate registration and configuration.
+
+Both approaches suit small services, and both can grow beyond a single route file. For more structure around Minimal API endpoints, explore [Carter](https://github.com/CarterCommunity/Carter) or [FastEndpoints](https://fast-endpoints.com/). The examples compare validation, dependency lifetimes, and route organization using the companion apps.
 
 ::: tip Source code
 See [`fastapi-app`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/fastapi-app/) and [`webapi-carter`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/webapi-carter/). The separate [`webapi-minimal`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/csharp/webapi-minimal/) project contains the stock Minimal API example. Some snippets below are shortened or extend those apps to illustrate a feature.
