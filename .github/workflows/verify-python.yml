@@ -1,0 +1,32 @@
+name: Verify Python
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup mise
+        uses: jdx/mise-action@v5.3.0
+      - name: Sync dependencies
+        run: uv sync
+      - name: Type-check with ty
+        run: uv run ty check src/python
+      - name: Lint with ruff
+        run: uv run ruff check src/python
+      - name: Run pytest suites
+        run: uv run pytest src/python/pytest-example src/python/fastapi-app src/python/litestar-app src/python/sqlalchemy-api
+      - name: Run standalone Python scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            echo "Running $file"
+            uv run python "$file"
+          done < <(find src/python/scripts -type f -name '*.py' | sort)

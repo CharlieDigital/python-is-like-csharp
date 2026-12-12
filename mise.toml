@@ -1,0 +1,64 @@
+[tools]
+dotnet = "11"
+python = "3.15"
+uv = "0.10.7"
+node = "24"
+yarn = "4.19.0"
+
+[tasks."docs:install"]
+description = "Install VitePress docs dependencies"
+run = "yarn --cwd docs install"
+
+[tasks."docs:dev"]
+description = "Run VitePress local dev server"
+run = "yarn --cwd docs docs:dev"
+
+[tasks."docs:build"]
+description = "Build VitePress production site"
+run = "yarn --cwd docs docs:build"
+
+[tasks."py:sync"]
+description = "Sync Python dependencies with uv"
+run = "uv sync"
+
+[tasks."py:typecheck"]
+description = "Type-check all Python examples with ty"
+run = "uv run ty check src/python"
+
+[tasks."py:lint"]
+description = "Lint and format-check all Python examples with ruff"
+run = "uv run ruff check src/python"
+
+[tasks."py:test"]
+description = "Run Python pytest suites across all companion apps"
+run = "uv run pytest src/python/pytest-example src/python/fastapi-app src/python/litestar-app src/python/sqlalchemy-api"
+
+[tasks."py:scripts"]
+description = "Run every standalone Python script under src/python/scripts"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+while IFS= read -r file; do
+  echo "Running $file"
+  uv run python "$file"
+done < <(find src/python/scripts -type f -name '*.py' | sort)
+'''
+
+[tasks."cs:build"]
+description = "Build all C# solution projects"
+run = "dotnet build python-is-like-csharp.slnx"
+
+[tasks."cs:fileapps"]
+description = "Run every C# file-based app under src/csharp/fileapps"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+while IFS= read -r file; do
+  echo "Running $file"
+  dotnet run "$file"
+done < <(find src/csharp/fileapps -type f -name '*.cs' | sort)
+'''
+
+[tasks.verify]
+description = "Run all Python, C#, and VitePress verification checks"
+depends = ["py:typecheck", "py:lint", "py:test", "py:scripts", "cs:build", "cs:fileapps", "docs:build"]
