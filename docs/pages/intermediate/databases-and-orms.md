@@ -303,47 +303,119 @@ These terminal operations have different semantics: SQLAlchemy's `one()` fails o
 
 The sample's email index is not unique, so in a real app where email is an identity you should add `unique=True` (SQLAlchemy) or `[Index(nameof(Email), IsUnique = true)]` (EF Core).
 
-### Project Only What You Need
+### Composable Dynamic Queries
 
-The Python repository joins results, runners, and races, then creates a `RunnerRaceResult` dataclass from each row. The C# repository projects the matching fields into a record after its query. The abbreviated examples below show the filtering and ordering idea.
+Add filters only when the caller supplies them. This example adds an illustrative `years_of_experience` property to `Runner`. A stable secondary sort makes pagination predictable when names match.
 
 <CodeSplitter>
   <template #left>
 
 ```python
-stmt = (
-    select(Runner.name, RaceResult.position)
-    .select_from(RaceResult)
-    .join(Runner)
-    .where(Runner.email == email)
-    .where(RaceResult.position <= 10)
-    .order_by(RaceResult.position)
-)
-rows = session.execute(stmt).all()
+stmt = select(Runner)
+if country is not None:
+    stmt = stmt.where(
+        Runner.country == country
+    )
+if min_yoe is not None:
+    stmt = stmt.where(
+        Runner.years_of_experience >= min_yoe
+    )
+stmt = stmt.order_by(Runner.name, Runner.id)
+stmt = stmt.limit(limit).offset(offset)
+runners = session.scalars(stmt).all()
 ```
 
   </template>
   <template #right>
 
 ```csharp
-var rows = await db.Runners
-  .Where(r => r.Email == email)
-  .SelectMany(r => r.RaceResults!)
-  .Where(r => r.Position <= 10)
-  .OrderBy(r => r.Position)
-  .Select(r => new {
-    r.Runner.Name,
-    r.Position
-  })
+IQueryable<Runner> query = db.Runners;
+if (country is not null) {
+  query = query.Where(
+    r => r.Country == country);
+}
+if (minYoe is not null) {
+  query = query.Where(
+    r => r.YearsOfExperience >= minYoe);
+}
+query = query.OrderBy(r => r.Name)
+  .ThenBy(r => r.Id)
+  .Skip(offset).Take(limit);
+var runners = await query.ToListAsync();
+```
+
+  </template>
+</CodeSplitter>
+
+C# checks typed `IQueryable<Runner>` expressions when the project compiles: renaming `Runner.Email` breaks references to the old property in queries and projections. SQLAlchemy 2.0 offers static checking through `Mapped[...]` annotations, but requires consistent annotations and a checker such as `ty` in CI. Untyped dictionaries, dynamic `getattr`, and legacy 1.x `Query` calls can bypass or weaken those checks. Neither compiler can validate the live database schema or SQL translation.
+
+### Project Only What You Need
+
+Select the runner name, race name, and position across all three tables. The example defines a response DTO for the selected fields; its explicit joins use the result's foreign keys.
+
+<CodeSplitter>
+  <template #left>
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class RunnerRaceResult:
+    runner_name: str
+    race_name: str
+    position: int
+
+stmt = (
+    select(
+        Runner.name, Race.name,
+        RaceResult.position,
+    )
+    .select_from(RaceResult)
+    .join(
+        Runner, RaceResult.runner_id == Runner.id
+    )
+    .join(Race, RaceResult.race_id == Race.id)
+    .where(Runner.email == email)
+    .order_by(RaceResult.position)
+)
+results = [
+    RunnerRaceResult(name, race, position)
+    for name, race, position
+    in session.execute(stmt)
+]
+```
+
+  </template>
+  <template #right>
+
+```csharp
+public record RunnerRaceResult(
+  string RunnerName,
+  string RaceName,
+  int Position
+);
+
+var results = await db.Set<RaceResult>()
+  .Where(rr => rr.Runner.Email == email)
+  .OrderBy(rr => rr.Position)
+  .Select(rr => new RunnerRaceResult(
+    rr.Runner.Name,
+    rr.Race.Name,
+    rr.Position
+  ))
   .ToListAsync();
 ```
 
   </template>
 </CodeSplitter>
 
-The snippets are simplified projections, not copies of the full repository queries. Filtering and projection should happen in SQL where possible. Inspect generated SQL and query plans before assuming an expression uses the indexes you expect.
+The C# compiler checks the record constructor arguments and entity properties together, without runtime `row[0]` indexing. The Python example unpacks each row into named values and constructs a typed dataclass. Filter and project in SQL where possible; inspect generated SQL and query plans before assuming an expression uses the expected indexes.
 
-A typed query helps the editor find mistakes, but it cannot prove a database has the expected schema or that a query performs well. Provider-specific behavior and null semantics still need integration tests.
+::: info Why EF Core + LINQ shines for CRUD (and where to watch out)
+LINQ makes `IQueryable` filters and projections composable, while the C# compiler checks typed property references during refactoring. `DbContext` tracks changes as a unit of work and writes them with `SaveChangesAsync`; EF Core also provides migrations.
+
+Compilation does not guarantee SQL translation: an unsupported expression can fail at runtime. Multiple collection `Include` calls can cause Cartesian explosion; consider `AsSplitQuery()` when appropriate and measure the extra round trips. A model can also drift from the database schema. SQLAlchemy makes the SQL expression layer explicit, and `selectinload` makes separate relationship loads visible; both stacks still need migration review and integration tests.
+:::
 
 ## Load Related Data
 
