@@ -4,6 +4,14 @@ See: https://python-is-like-csharp.chrlschn.dev
 
 > **Disclosure:** This guide is an **AI-translated edition** of the original, human-written [TypeScript is Like C#](https://typescript-is-like-csharp.chrlschn.dev/) guide (whose [git history](https://github.com/CharlieDigital/typescript-is-like-csharp) shows it was written by hand).  It is built as a **learning resource for humans** coming from Python who are evaluating C# and modern .NET (or C# developers mapping concepts back to modern typed Python).  All Python and C# code examples in this repository are runnable, type-checked, and verified in CI.
 
+## Editions
+
+| Language | Link | AI Translated |
+| --- | --- | --- |
+| TypeScript | https://typescript-is-like-csharp.chrlschn.dev | No |
+| Python | https://python-is-like-csharp.chrlschn.dev | Yes |
+| Rust | https://rust-is-like-csharp.chrlschn.dev | Yes |
+
 ## What's Inside
 
 - Side-by-side comparisons of modern typed Python (**Python 3.15**, **Pydantic v2**, **`uv`**, **`ty`**, **`ruff`**, **FastAPI**, **Litestar**, **SQLAlchemy / SQLModel**, **`pytest`**) and **C# 15 / .NET 11** (**Minimal APIs**, **Carter**, **EF Core 11**, **TUnit**, **Roslyn**).
