@@ -358,13 +358,19 @@ Carter is a Minimal API wrapper on Kestrel (HttpArena does not list a separate M
 
 The companion Dockerfile in `src/python/litestar-app/Dockerfile` keeps things minimal in one stage.  For production, here is a multi-stage `uv` build:
 
+The C# example uses SDK and ASP.NET runtime stages.
+
+<CodeSplitter>
+  <template #left>
+
 ```dockerfile
 FROM ghcr.io/astral-sh/uv:latest AS uv
 FROM python:3.15-slim AS build
 COPY --from=uv /uv /uvx /bin/
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN uv sync --locked --no-dev \
+    --no-install-project
 COPY app.py ./
 
 FROM python:3.15-slim
@@ -372,16 +378,20 @@ WORKDIR /app
 COPY --from=build /app /app
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 3006
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "3006"]
+CMD ["uvicorn", "app:app", \
+     "--host", "0.0.0.0", \
+     "--port", "3006"]
 ```
 
-The C# controller app has a multi-stage Dockerfile. The SDK publishes the app; a smaller ASP.NET runtime image runs it. The following is a compact example for a build context containing the project.
+  </template>
+  <template #right>
 
 ```dockerfile
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY . .
-RUN dotnet publish webapi-controllers.csproj -c Release -o /out
+RUN dotnet publish webapi-controllers.csproj \
+    -c Release -o /out
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
@@ -389,6 +399,9 @@ COPY --from=build /out .
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "webapi-controllers.dll"]
 ```
+
+  </template>
+</CodeSplitter>
 
 ::: info Image versions
 Consult the [official release information](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview) and pin the image version used in deployment.

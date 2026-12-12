@@ -391,6 +391,9 @@ In Python, there is no `virtual`.  Any attribute on any object can be replaced a
 ::: tip Idiomatic Python: prefer a fake over a mock
 Mocks couple a test to *how* the code calls its dependency.  A lot of Python code gets better tests with a tiny hand-written **fake** that satisfies a `Protocol`:
 
+<CodeSplitter>
+  <template #left>
+
 ```python
 class FakeRepo:
     def __init__(self) -> None:
@@ -400,10 +403,34 @@ class FakeRepo:
         self.saved.append(user)
         return "Saved (fake)"
 
-service = UserService(FakeRepo())  # type-checked against the Protocol
+service = UserService(FakeRepo())
 ```
 
-The test then asserts on the *outcome* (`repo.saved == [ada]`).  In C# you would do the same with an in-memory implementation of an interface.  Reach for `unittest.mock` when the dependency is large, external, or hard to fake.
+  </template>
+  <template #right>
+
+```csharp
+interface IUserRepository {
+  string SaveToDb(User user);
+}
+
+class FakeRepo : IUserRepository {
+  public List<User> Saved { get; } = [];
+
+  public string SaveToDb(User user) {
+    Saved.Add(user);
+    return "Saved (fake)";
+  }
+}
+
+// Inject FakeRepo into a service that accepts
+// IUserRepository.
+```
+
+  </template>
+</CodeSplitter>
+
+The test then asserts on the *outcome* (`repo.saved == [ada]`).  Reach for `unittest.mock` when the dependency is large, external, or hard to fake.
 :::
 
 For web apps, FastAPI and Litestar have built-in override points (`app.dependency_overrides`, and passing `dependencies={...}` to a test app).  See [FastAPI vs Minimal API](./fastapi-vs-minimal-api.md) and [Litestar vs Controller API](./litestar-vs-controller-api.md).
@@ -412,16 +439,42 @@ For web apps, FastAPI and Litestar have built-in override points (`app.dependenc
 
 TUnit tests are `async Task` by default.  With `pytest-asyncio` and `asyncio_mode = "auto"`, you can write `async def` tests and `await` inside them with no marker.  `create_autospec` knows which methods are `async def` and hands back an async mock for those.
 
+<CodeSplitter>
+  <template #left>
+
 ```python
 async def test_save_user_async(ada: User):
-    repo = create_autospec(UserRepository, instance=True)
-    repo.save_to_db_async.return_value = "Saved (mock)"
-
+    repo = create_autospec(
+        UserRepository, instance=True
+    )
+    repo.save_to_db_async.return_value = (
+        "Saved (mock)"
+    )
     service = UserService(repo)
     msg = await service.save_user_async(ada)
-
     assert msg == "Saved (mock)"
 ```
+
+  </template>
+  <template #right>
+
+```csharp
+[Test]
+public async Task SaveUserAsync() {
+  var ada = new User("Ada", "Lovelace",
+    "alove@example.org");
+  var repo = Substitute.For<UserRepository>();
+  repo.SaveToDbAsync(ada)
+    .Returns(Task.FromResult("Saved (mock)"));
+  var service = new UserService(repo);
+  var msg = await service.SaveUserAsync(ada);
+  await Assert.That(msg)
+    .IsEqualTo("Saved (mock)");
+}
+```
+
+  </template>
+</CodeSplitter>
 
 The model, the fixtures, parameterization, and async variants are all in [`pytest-example`](https://github.com/CharlieDigital/python-is-like-csharp/tree/main/src/python/pytest-example), and `uv run pytest src/python/pytest-example` runs them.
 

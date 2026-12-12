@@ -89,16 +89,38 @@ Vehicle vehicle = request.Vehicle switch {
 
 C# can also match on the whole object with a property pattern:
 
+<CodeSplitter>
+  <template #left>
+
+```python
+match request:
+    case Request(vehicle="car"):
+        vehicle = Car()
+    case Request(vehicle="suv"):
+        vehicle = Suv()
+    case Request(vehicle="minivan"):
+        vehicle = Minivan()
+    case _:
+        raise ValueError("Invalid")
+```
+
+  </template>
+  <template #right>
+
 ```csharp
 Vehicle vehicle = request switch {
   { Vehicle: VehicleOption.Car } => new Car(),
   { Vehicle: VehicleOption.Suv } => new Suv(),
-  { Vehicle: VehicleOption.Minivan } => new Minivan(),
-  _ => throw new ArgumentException("Invalid vehicle option")
+  { Vehicle: VehicleOption.Minivan } =>
+    new Minivan(),
+  _ => throw new ArgumentException("Invalid")
 };
 ```
 
-Python's counterpart is a class pattern: `case Request(vehicle="car"):`.  Both languages read the property and compare it, and neither needs you to dig out the field first.
+  </template>
+</CodeSplitter>
+
+Both languages read the property and compare it.
 
 ::: tip Idiomatic Python: a `dict` for value-to-value maps
 When all you do is turn one value into another (no logic in the arms), a lookup table is shorter than a `match`, and it *is* an expression.  This is the Python version of the `Record` trick you'd use in TypeScript:
